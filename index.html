@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBTI 수업 성향 검사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+VOICE: 부스 키오스크 — 경쾌하고 큼직하게, 한 화면에 한 가지 일만
+IDEA: 기계식 키보드. 답을 고를 때마다 키캡이 눌리고, 결과는 키링이 될 4개의 키캡
+PICTURE: 결과 화면의 4글자 키캡 줄 — 그대로 키링 실물과 같은 모양
+COLOUR and TYPE: 밝은 키보드 데크 위에 축마다 한 색(코랄·옐로·틸·블루), Pretendard
+LAYOUT: 상단 로고 키캡 → 중앙 질문/결과 → 하단 진행 표시, 태블릿 가로·세로 모두
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#eceae4,#141519);--deck:light-dark(#dcd9d1,#1e2026);--ink:light-dark(#17181c,#f1efe9);
+--sub:light-dark(#5d5f66,#a9abb2);--card:light-dark(#fbfaf7,#24262d);--line:light-dark(#cfccc3,#363942);
+--c0:#ff6b4a;--c1:#f4b400;--c2:#16a596;--c3:#4a6cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:clamp(16px,3vw,36px) max(4vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;gap:6px;background:none;border:0;padding:0}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+/* keycap */
+.kc{--k:var(--c3);position:relative;display:inline-grid;place-items:center;width:var(--s,64px);height:var(--s,64px);border-radius:calc(var(--s,64px)*.2);
+background:linear-gradient(180deg,color-mix(in srgb,var(--k) 78%,#000) 0%,color-mix(in srgb,var(--k) 60%,#000) 100%);
+box-shadow:0 calc(var(--s,64px)*.08) 0 color-mix(in srgb,var(--k) 45%,#000),0 calc(var(--s,64px)*.16) calc(var(--s,64px)*.2) rgba(0,0,0,.25);
+font-weight:800;font-size:calc(var(--s,64px)*.46);color:#fff;letter-spacing:0;flex:none}
+.kc::before{content:"";position:absolute;inset:9% 12% 18%;border-radius:calc(var(--s,64px)*.14);
+background:linear-gradient(160deg,color-mix(in srgb,var(--k) 70%,#fff) 0%,var(--k) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.kc span{position:relative;transform:translateY(-6%)}
+.kc.off{--k:#8a8d96;opacity:.45}
+.k0{--k:var(--c0)}.k1{--k:var(--c1)}.k2{--k:var(--c2)}.k3{--k:var(--c3)}
+.logo .kc{--s:42px}
+.small{font-size:14px;color:var(--sub)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,4.4vw,38px);line-height:1.15;margin:0 0 12px;text-wrap:balance;font-weight:800}
+p{margin:0 0 12px}
+/* start */
+.hero{display:grid;gap:28px;justify-items:center;text-align:center}
+.deck{display:flex;gap:clamp(10px,2vw,18px);padding:clamp(18px,3vw,28px);background:var(--deck);border-radius:26px;box-shadow:inset 0 2px 6px rgba(0,0,0,.12)}
+.deck .kc{--s:clamp(64px,15vw,120px)}
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:760px}
+.ax{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px;font-size:14px}
+.ax b{display:block;font-size:16px;margin-bottom:2px}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:18px 44px;font-size:20px;font-weight:700;min-height:60px;box-shadow:0 6px 0 color-mix(in srgb,var(--ink) 60%,transparent)}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 60%,transparent)}
+/* question */
+.qnum{font-weight:700;color:var(--sub);margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px);margin-top:22px}
+.opt{display:flex;gap:16px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 20px;min-height:132px;font-size:clamp(17px,2.3vw,20px);font-weight:600;line-height:1.4;
+box-shadow:0 6px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.opt:active,.opt.pick{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.opt.pick{border-color:var(--ink)}
+.opt .kc{--s:52px}
+.prog{display:flex;gap:6px;margin-top:28px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;font-size:15px}
+/* result */
+.res{display:grid;gap:22px}
+.res .deck{justify-content:center;align-self:center}
+.res .deck .kc{--s:clamp(66px,14vw,112px)}
+.typename{text-align:center}
+.typename .code{font-weight:800;letter-spacing:.06em;color:var(--sub)}
+.bars{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex}
+.bar .t b{display:block;height:100%}
+.bar .r{text-align:right}
+.bar .sel{font-weight:800;color:var(--ink)}
+.match{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:10px}
+.match .lbl{font-weight:700;opacity:.75;font-size:15px}
+.match h3{margin:0;font-size:clamp(22px,3.6vw,30px);line-height:1.25;text-wrap:balance}
+.match .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;opacity:.9}
+.minicode{display:flex;gap:5px;margin-top:4px}
+.minicode .kc{--s:34px}
+.panel{display:inline-grid;place-items:center;background:var(--bg);color:var(--ink);border-radius:12px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.alt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.alt b{font-size:17px}
+.ticket{border:2px dashed var(--ink);border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ticket strong{font-size:18px}
+.timer{font-size:14px;color:var(--sub);text-align:center}
+/* staff */
+.staff{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:9}
+.staff.open{display:grid}
+.sheet{background:var(--card);border-radius:22px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.tally div{display:grid;justify-items:center;gap:6px;font-weight:700}
+.tally .kc{--s:46px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:14px}
+.types span{background:var(--bg);border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+@media(max-width:600px){
+.axes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:96px}
+.bar{grid-template-columns:4.6em minmax(0,1fr) 4.6em;font-size:13px}
+.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+.pop .kc{animation:drop .5s cubic-bezier(.3,1.5,.5,1) backwards}
+.pop .kc:nth-child(2){animation-delay:.12s}.pop .kc:nth-child(3){animation-delay:.24s}.pop .kc:nth-child(4){animation-delay:.36s}
+@keyframes drop{from{transform:translateY(-40px) scale(.7);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button class="logo" id="home" aria-label="처음으로"><span class="kc k0"><span>C</span></span><span class="kc k1"><span>B</span></span><span class="kc k2"><span>T</span></span><span class="kc k3"><span>I</span></span></button>
+  <span class="small">송호고등학교 AI 공개수업 × 수업 성향 검사</span>
+</header>
+<main id="app"></main>
+<button class="ghost small" id="staffBtn" style="align-self:flex-end;border:0">운영자</button>
+</div>
+<div class="staff" id="staff"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+/* ===== 여기만 고치면 됩니다 ===== */
+const AX=[
+ {name:'학습 형태',a:'T',an:'함께',b:'S',bn:'몰입'},
+ {name:'활동 방식',a:'M',an:'만들기',b:'E',bn:'탐구'},
+ {name:'AI의 역할',a:'D',an:'대화',b:'B',bn:'제작'},
+ {name:'지향점',a:'K',an:'교과',b:'L',bn:'삶'}];
+const Q=[
+ {ax:0,q:'수업 시작 5분, 더 기대되는 교실 풍경은?',a:'모둠끼리 머리를 맞대고 웅성웅성',b:'각자 화면에 푹 빠진 고요한 몰입'},
+ {ax:1,q:'차시가 끝났을 때 학생 손에 남았으면 하는 것은?',a:'눈에 보이는 작품 하나',b:'"아, 그렇구나!" 하는 발견 하나'},
+ {ax:2,q:'내 수업에서 AI는 어떤 모습이면 좋을까요?',a:'학생과 이야기를 주고받는 대화 상대',b:'학생의 아이디어를 구현해 주는 도구'},
+ {ax:3,q:'가장 듣고 싶은 수업 후기는?',a:'"이 개념, 이제 확실히 알겠어요"',b:'"이거 제 삶에 써먹을 수 있겠어요"'},
+ {ax:0,q:'학생 결과물 중 더 뿌듯한 쪽은?',a:'다 함께 완성한 팀 작품',b:'한 명 한 명 다른 개성의 결과물'},
+ {ax:1,q:'학생이 가장 빛나 보이는 순간은?',a:'아이디어를 형태로 만들어 낼 때',b:'자료 속에서 패턴을 찾아냈을 때'},
+ {ax:2,q:'다음 학기에 더 해보고 싶은 활동은?',a:'AI에게 역할을 주고 인터뷰하기',b:'AI로 앱이나 프로그램 만들기'},
+ {ax:3,q:'수업 주제를 고를 때 먼저 떠올리는 것은?',a:'교과의 핵심 개념을 깊게',b:'학생의 진로·관계·일상과 연결'},
+ {ax:0,q:'수업 중 나는 주로 어디에 있나요?',a:'모둠 사이를 돌며 대화를 이어 주는 진행자',b:'한 학생 옆에 앉아 깊게 봐 주는 코치'},
+ {ax:1,q:'수업 설계의 첫 질문은?',a:'"이번엔 무엇을 만들어 볼까?"',b:'"이번엔 무엇을 알아볼까?"'},
+ {ax:2,q:'학생에게 길러 주고 싶은 AI 역량은?',a:'좋은 질문을 던지는 힘',b:'원하는 것을 직접 구현하는 힘'},
+ {ax:3,q:'졸업 후 학생이 이 수업을 떠올린다면?',a:'원리를 끝까지 파고든 경험',b:'나 자신을 더 알게 된 경험'}];
+const TYPES={
+ TMDK:['대화로 짓는 교과 공방장','AI와 나눈 대화를 재료 삼아, 모둠이 함께 교과 개념을 작품으로 빚어내는 수업을 즐겨요.'],
+ TMDL:['무대를 만드는 연출가','AI에게 아이디어를 묻고 모둠이 함께 무대를 완성해요. 학생들의 삶과 감정이 결과물에 담길 때 가장 신나요.'],
+ TMBK:['메이커스 랩 리더','팀별로 AI 도구를 손에 쥐고 교과 개념을 실제로 작동하는 무언가로 만들어 내는 실험실을 운영해요.'],
+ TMBL:['삶을 코딩하는 프로젝트 매니저','학생들이 일상 속 문제를 찾아 팀으로 AI 서비스를 만들어 보는 프로젝트형 수업에 강해요.'],
+ TEDK:['질문으로 파고드는 토론 사회자','AI를 하나의 목소리로 초대해 모둠 토론을 열고, 교과의 쟁점을 깊이 파고들게 이끌어요.'],
+ TEDL:['진로를 함께 묻는 인터뷰어','AI와의 대화, 친구와의 대화를 오가며 학생이 자신의 진로와 가치를 탐색하도록 도와요.'],
+ TEBK:['데이터 연구소장','모둠이 공동 연구팀이 되어 AI 도구로 데이터를 분석하고 교과 원리를 검증하는 수업을 좋아해요.'],
+ TEBL:['세상을 분석하는 리서치 팀장','우리 동네, 우리 학교의 문제를 데이터로 들여다보고 팀이 함께 해법을 찾는 수업을 즐겨요.'],
+ SMDK:['개념을 빚는 프롬프트 작가','학생 한 명 한 명이 AI와 대화하며 교과 개념을 자기만의 글·그림·작품으로 표현하게 해요.'],
+ SMDL:['마음을 그리는 프롬프트 아티스트','창의적인 프롬프트로 각자의 생각과 감정을 표현하는, 개성이 넘치는 창작 수업이 잘 어울려요.'],
+ SMBK:['몰입하는 교과 개발자','학생 각자가 AI 코딩 도구로 교과 내용을 담은 프로그램을 끝까지 완성해 보는 수업에 강해요.'],
+ SMBL:['나만의 앱을 만드는 1인 창작자','학생마다 자기 삶에 필요한 앱을 기획하고 바이브코딩으로 만들어 보는 수업을 즐겨요.'],
+ SEDK:['시간 여행 인터뷰어','AI에게 역사 속 인물이나 개념의 목소리를 입혀, 학생이 1:1로 묻고 답하며 깊이 이해하게 해요.'],
+ SEDL:['디지털 시민 탐구가','AI와 대화하며 기술이 우리 삶과 사회에 주는 영향을 학생 스스로 질문하고 탐구하게 이끌어요.'],
+ SEBK:['데이터 과학 탐정','공공데이터와 AI 도구를 단서 삼아, 학생 각자가 교과의 원리를 추리해 내는 탐구 수업을 좋아해요.'],
+ SEBL:['미래를 예측하는 분석가','데이터로 추세를 읽고 예측해 보며, 학생이 자기 진로와 미래를 숫자로 그려 보게 해요.']};
+/* 전시 수업: code는 4축 성향(예시 배정 — 수업 선생님과 확인 후 수정), panel은 부스 전시 패널 번호 */
+const CLASSES=[
+ {subj:'통합과학2',t:'홍○현',title:'공공데이터 기반 과학기술 탐구 및 AI 코딩 창작',code:'SEBK',panel:1},
+ {subj:'기술가정',t:'홍○원',title:'창의적 프롬프트를 활용한 창작과 사랑 심리학의 융합적 탐구 프로젝트',code:'SMDL',panel:2},
+ {subj:'한국사2',t:'이○영',title:'AI를 활용한 독립투사와의 가상 인터뷰',code:'SEDK',panel:3},
+ {subj:'체육2',t:'김○섭',title:'창작 과제수행을 통한 모둠별 협력 치어리딩',code:'TMDL',panel:4},
+ {subj:'정보',t:'윤○원',title:'디지털 사회와 인공지능',code:'SEDL',panel:5},
+ {subj:'진로',t:'노○우',title:'모의면접을 통한 모의 입사지원 프로젝트',code:'TEDL',panel:6},
+ {subj:'한국사2',t:'홍○경',title:'신탁 통치 결정, 어떻게 받아들일까? 역사적 감정이입을 통해 역사적 사고력 증진',code:'TEDK',panel:7},
+ {subj:'인공지능수학',t:'김○영',title:'추세선과 예측을 이용한 진로 프로젝트',code:'SEBL',panel:8},
+ {subj:'현대사회와 윤리',t:'남○영',title:'바이브코딩으로 윤리적인 AI 프로그램 기획 및 제작하기 (1)',code:'TMBK',panel:9},
+ {subj:'현대사회와 윤리',t:'장○진',title:'바이브코딩으로 윤리적인 AI 프로그램 기획 및 제작하기 (2)',code:'SMBK',panel:10}];
+const IDLE_SEC=45;
+/* ============================== */
+
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=(l,i,off)=>`<span class="kc k${i}${off?' off':''}"><span>${esc(l)}</span></span>`;
+let i=0, ans=[], idle=null, left=0;
+
+function stopIdle(){clearInterval(idle);idle=null}
+function start(){
+  stopIdle();i=0;ans=[];
+  app.innerHTML=`<section class="hero">
+   <div class="deck pop">${['C','B','T','I'].map((l,k)=>cap(l,k)).join('')}</div>
+   <div><h1>선생님의 수업 MBTI는?</h1>
+   <p style="color:var(--sub)">12개 질문에 답하면 16가지 수업 유형 중 하나가 나와요.<br>결과에 어울리는 송호고 AI 공개수업을 추천하고, 나만의 키캡 키링을 드려요.</p></div>
+   <div class="axes">${AX.map((a,k)=>`<div class="ax"><b style="color:var(--c${k})">${a.a} / ${a.b}</b>${esc(a.name)}<br>${esc(a.an)} vs ${esc(a.bn)}</div>`).join('')}</div>
+   <button class="go" id="go">검사 시작하기</button>
+  </section>`;
+  $('#go').onclick=()=>ask();
+}
+function ask(){
+  const q=Q[i], ax=AX[q.ax];
+  app.innerHTML=`<section>
+   <div class="qnum">Q${i+1} <span style="color:var(--c${q.ax})">· ${esc(ax.name)}</span></div>
+   <h2>${esc(q.q)}</h2>
+   <div class="opts">
+    <button class="opt" data-v="0">${cap(ax.a,q.ax)}<span>${esc(q.a)}</span></button>
+    <button class="opt" data-v="1">${cap(ax.b,q.ax)}<span>${esc(q.b)}</span></button>
+   </div>
+   <div class="prog">${Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+   <div class="nav"><button class="ghost" id="back">${i?'← 이전 질문':'← 처음으로'}</button><span class="small">${i+1} / ${Q.length} · 키보드 1, 2로도 선택</span></div>
+  </section>`;
+  if(ans[i]!=null) app.querySelector(`.opt[data-v="${ans[i]}"]`).classList.add('pick');
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.v,b));
+  $('#back').onclick=()=>{if(i){i--;ask()}else start()};
+}
+let busy=false;
+function choose(v,btn){
+  if(busy)return;busy=true;ans[i]=v;
+  app.querySelectorAll('.opt').forEach(b=>b.classList.remove('pick'));btn.classList.add('pick');
+  setTimeout(()=>{busy=false;i++;i<Q.length?ask():result()},220);
+}
+function score(){
+  return AX.map((a,k)=>{const qs=Q.map((q,n)=>q.ax===k?ans[n]:null).filter(x=>x!=null);
+    const na=qs.filter(x=>x===0).length;return{na,nb:qs.length-na,l:na>=qs.length-na?a.a:a.b}});
+}
+const dist=(x,y)=>[...x].reduce((s,c,k)=>s+(c!==y[k]),0);
+function result(){
+  const sc=score(), code=sc.map(s=>s.l).join(''), ty=TYPES[code];
+  const ranked=CLASSES.map((c,n)=>({c,n,d:dist(code,c.code)})).sort((p,q)=>p.d-q.d||p.n-q.n);
+  const m=ranked[0], m2=ranked[1];
+  log(code);
+  app.innerHTML=`<section class="res">
+   <div class="deck pop">${[...code].map((l,k)=>cap(l,k)).join('')}</div>
+   <div class="typename"><div class="code">${code}</div><h2>${esc(ty[0])}</h2><p style="color:var(--sub);max-width:640px;margin:0 auto">${esc(ty[1])}</p></div>
+   <div class="bars">${AX.map((a,k)=>{const s=sc[k],tot=s.na+s.nb;return`<div class="bar">
+     <span class="${s.l===a.a?'sel':''}">${a.a} ${esc(a.an)}</span>
+     <span class="t"><b style="width:${s.na/tot*100}%;background:var(--c${k})"></b></span>
+     <span class="r ${s.l===a.b?'sel':''}">${esc(a.bn)} ${a.b}</span></div>`}).join('')}</div>
+   <div class="match">
+     <div class="lbl">${m.d===0?'선생님께는 이 수업이 딱 어울리네요!':'선생님께는 이 수업이 어울리네요!'}</div>
+     <h3>${esc(m.c.title)}</h3>
+     <div class="meta"><span>${esc(m.c.subj)} · ${esc(m.c.t)} 선생님</span><span class="panel">전시 ${m.c.panel}번 패널</span></div>
+     <div class="minicode">${[...m.c.code].map((l,k)=>cap(l,k,l!==code[k])).join('')}<span class="small" style="color:inherit;opacity:.75;align-self:center;margin-left:6px">${4-m.d}개 성향 일치</span></div>
+   </div>
+   <div class="alt"><div><span class="small">이 수업도 함께 보세요</span><br><b>${esc(m2.c.subj)} · ${esc(m2.c.title)}</b></div><span class="panel" style="background:var(--bg)">${m2.c.panel}번 패널</span></div>
+   <div class="ticket"><div><strong>키캡 키링 받으러 가기</strong><br><span class="small">부스 스태프에게 이 화면을 보여 주세요</span></div><div class="minicode">${[...code].map((l,k)=>cap(l,k)).join('')}</div></div>
+   <div style="display:flex;justify-content:center"><button class="go" id="again">다음 선생님 검사하기</button></div>
+   <div class="timer" id="timer"></div>
+  </section>`;
+  $('#again').onclick=start;
+  left=IDLE_SEC;tick();stopIdle();idle=setInterval(()=>{left--;tick();if(left<=0)start()},1000);
+}
+function tick(){const t=$('#timer');if(t)t.textContent=`${left}초 동안 터치가 없으면 처음 화면으로 돌아가요`}
+['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{if(idle)left=IDLE_SEC}));
+document.addEventListener('keydown',e=>{const b=app.querySelectorAll('.opt');if(b.length&&(e.key==='1'||e.key==='2'))choose(+e.key-1,b[+e.key-1])});
+
+/* 운영자: 이 기기에서 나온 결과 집계 (키캡 재고 확인용) */
+const KEY='cbti-booth-log';
+function getLog(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function log(code){try{const l=getLog();l[code]=(l[code]||0)+1;localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}}
+let armed=false;
+function staff(){
+  const l=getLog(), total=Object.values(l).reduce((a,b)=>a+b,0);
+  const letters={};AX.forEach(a=>{letters[a.a]=0;letters[a.b]=0});
+  Object.entries(l).forEach(([c,n])=>[...c].forEach(ch=>letters[ch]+=n));
+  $('#sheet').innerHTML=`<h2 style="font-size:26px">운영자 집계</h2>
+   <p class="small">이 기기에서 나온 결과 ${total}건 · 글자별로 나간 키캡 수</p>
+   <div class="tally">${AX.map((a,k)=>`<div>${cap(a.a,k)}${letters[a.a]}</div><div>${cap(a.b,k)}${letters[a.b]}</div>`).join('')}</div>
+   <p class="small">유형별 인원</p>
+   <div class="types">${Object.keys(TYPES).map(c=>`<span><b>${c}</b>${l[c]||0}</span>`).join('')}</div>
+   <div class="row"><button class="ghost" id="clr">${armed?'정말 초기화할까요? 한 번 더 누르기':'집계 초기화'}</button><button class="go" id="cls" style="padding:10px 26px;min-height:44px;font-size:16px">닫기</button></div>`;
+  $('#clr').onclick=()=>{if(armed){try{localStorage.removeItem(KEY)}catch(e){}armed=false}else armed=true;staff()};
+  $('#cls').onclick=()=>{armed=false;$('#staff').classList.remove('open')};
+  $('#staff').classList.add('open');
+}
+$('#staffBtn').onclick=staff;
+$('#home').onclick=start;
+start();
+}
+</script>
+</body>
+</html>
