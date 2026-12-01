@@ -169,7 +169,7 @@ const CLASSES=[
  {subj:'인공지능수학',t:'김○영',title:'추세선과 예측을 이용한 진로 프로젝트',code:'SEBL',panel:8},
  {subj:'현대사회와 윤리',t:'남○영',title:'바이브코딩으로 윤리적인 AI 프로그램 기획 및 제작하기 (1)',code:'TMBK',panel:9},
  {subj:'현대사회와 윤리',t:'장○진',title:'바이브코딩으로 윤리적인 AI 프로그램 기획 및 제작하기 (2)',code:'SMBK',panel:10}];
-const IDLE_SEC=45;
+const IDLE_SEC=60;
 /* ============================== */
 
 const $=s=>document.querySelector(s), app=$('#app');
@@ -235,14 +235,14 @@ function result(){
      <div class="minicode">${[...m.c.code].map((l,k)=>cap(l,k,l!==code[k])).join('')}<span class="small" style="color:inherit;opacity:.75;align-self:center;margin-left:6px">${4-m.d}개 성향 일치</span></div>
    </div>
    <div class="alt"><div><span class="small">이 수업도 함께 보세요</span><br><b>${esc(m2.c.subj)} · ${esc(m2.c.title)}</b></div><span class="panel" style="background:var(--bg)">${m2.c.panel}번 패널</span></div>
-   <div class="ticket"><div><strong>키캡 키링 만들러 가기</strong><br><span class="small">결과 4글자에 맞는 알파벳 비즈를 골라 나만의 키링을 직접 만들어 보세요</span></div><div class="minicode">${[...code].map((l,k)=>cap(l,k)).join('')}</div></div>
+   <div class="ticket"><div><strong>키캡 키링 만들러 가기</strong><br><span class="small">결과 4글자에 맞는 알파벳 비즈를 골라 나만의 키링을 직접 만들어 보세요</span><br><span style="font-weight:700;color:var(--c0)">화면이 곧 처음으로 돌아가요. 지금 이 화면을 캡처해 두세요!</span></div><div class="minicode">${[...code].map((l,k)=>cap(l,k)).join('')}</div></div>
    <div style="display:flex;justify-content:center"><button class="go" id="again">다음 선생님 검사하기</button></div>
    <div class="timer" id="timer"></div>
   </section>`;
   $('#again').onclick=start;
   left=IDLE_SEC;tick();stopIdle();idle=setInterval(()=>{left--;tick();if(left<=0)start()},1000);
 }
-function tick(){const t=$('#timer');if(t)t.textContent=`${left}초 동안 터치가 없으면 처음 화면으로 돌아가요`}
+function tick(){const t=$('#timer');if(t)t.textContent=`${left}초 뒤 처음 화면으로 돌아가요 · 결과는 캡처해 두세요`}
 ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{if(idle)left=IDLE_SEC}));
 document.addEventListener('keydown',e=>{const b=app.querySelectorAll('.opt');if(b.length&&(e.key==='1'||e.key==='2'))choose(+e.key-1,b[+e.key-1])});
 
