@@ -183,7 +183,7 @@ function start(){
   app.innerHTML=`<section class="hero">
    <div class="deck pop">${['C','B','T','I'].map((l,k)=>cap(l,k)).join('')}</div>
    <div><h1>선생님의 수업 MBTI는?</h1>
-   <p style="color:var(--sub)">12개 질문에 답하면 16가지 수업 유형 중 하나가 나와요.<br>결과에 어울리는 송호고 AI 공개수업을 추천하고, 나만의 키캡 키링을 드려요.</p></div>
+   <p style="color:var(--sub)">12개 질문에 답하면 16가지 수업 유형 중 하나가 나와요.<br>결과에 어울리는 송호고 AI 공개수업을 추천하고, 결과 4글자로 나만의 키캡 키링을 직접 만들어요.</p></div>
    <div class="axes">${AX.map((a,k)=>`<div class="ax"><b style="color:var(--c${k})">${a.a} / ${a.b}</b>${esc(a.name)}<br>${esc(a.an)} vs ${esc(a.bn)}</div>`).join('')}</div>
    <button class="go" id="go">검사 시작하기</button>
   </section>`;
@@ -235,7 +235,7 @@ function result(){
      <div class="minicode">${[...m.c.code].map((l,k)=>cap(l,k,l!==code[k])).join('')}<span class="small" style="color:inherit;opacity:.75;align-self:center;margin-left:6px">${4-m.d}개 성향 일치</span></div>
    </div>
    <div class="alt"><div><span class="small">이 수업도 함께 보세요</span><br><b>${esc(m2.c.subj)} · ${esc(m2.c.title)}</b></div><span class="panel" style="background:var(--bg)">${m2.c.panel}번 패널</span></div>
-   <div class="ticket"><div><strong>키캡 키링 받으러 가기</strong><br><span class="small">부스 스태프에게 이 화면을 보여 주세요</span></div><div class="minicode">${[...code].map((l,k)=>cap(l,k)).join('')}</div></div>
+   <div class="ticket"><div><strong>키캡 키링 만들러 가기</strong><br><span class="small">결과 4글자에 맞는 알파벳 비즈를 골라 나만의 키링을 직접 만들어 보세요</span></div><div class="minicode">${[...code].map((l,k)=>cap(l,k)).join('')}</div></div>
    <div style="display:flex;justify-content:center"><button class="go" id="again">다음 선생님 검사하기</button></div>
    <div class="timer" id="timer"></div>
   </section>`;
@@ -256,7 +256,7 @@ function staff(){
   const letters={};AX.forEach(a=>{letters[a.a]=0;letters[a.b]=0});
   Object.entries(l).forEach(([c,n])=>[...c].forEach(ch=>letters[ch]+=n));
   $('#sheet').innerHTML=`<h2 style="font-size:26px">운영자 집계</h2>
-   <p class="small">이 기기에서 나온 결과 ${total}건 · 글자별로 나간 키캡 수</p>
+   <p class="small">이 기기에서 나온 결과 ${total}건 · 글자별로 쓰인 알파벳 비즈 수</p>
    <div class="tally">${AX.map((a,k)=>`<div>${cap(a.a,k)}${letters[a.a]}</div><div>${cap(a.b,k)}${letters[a.b]}</div>`).join('')}</div>
    <p class="small">유형별 인원</p>
    <div class="types">${Object.keys(TYPES).map(c=>`<span><b>${c}</b>${l[c]||0}</span>`).join('')}</div>
