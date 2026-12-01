@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
 .wrap{max-width:980px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:clamp(16px,3vw,36px) max(4vw,16px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;gap:6px;background:none;border:0;padding:0}
+.logo{display:flex;gap:6px;background:none;border:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
 /* keycap */
 .kc{--k:var(--c3);position:relative;display:inline-grid;place-items:center;width:var(--s,64px);height:var(--s,64px);border-radius:calc(var(--s,64px)*.2);
@@ -116,7 +116,6 @@ box-shadow:0 6px 0 var(--line);transition:transform .08s,box-shadow .08s}
   <span class="small">송호고등학교 AI 공개수업 × 수업 성향 검사</span>
 </header>
 <main id="app"></main>
-<button class="ghost small" id="staffBtn" style="align-self:flex-end;border:0">운영자</button>
 </div>
 <div class="staff" id="staff"><div class="sheet" id="sheet"></div></div>
 
@@ -266,8 +265,17 @@ function staff(){
   $('#cls').onclick=()=>{armed=false;$('#staff').classList.remove('open')};
   $('#staff').classList.add('open');
 }
-$('#staffBtn').onclick=staff;
-$('#home').onclick=start;
+/* 숨은 운영자 진입: 로고 3초 길게 누르기 또는 2초 안에 5번 탭 */
+const logo=$('#home');let press=null,taps=0,tapT=null,opened=false;
+logo.addEventListener('contextmenu',e=>e.preventDefault());
+logo.addEventListener('pointerdown',()=>{opened=false;clearTimeout(press);press=setTimeout(()=>{opened=true;staff()},3000)});
+['pointerup','pointerleave','pointercancel'].forEach(e=>logo.addEventListener(e,()=>clearTimeout(press)));
+logo.onclick=()=>{
+  if(opened){opened=false;return}
+  taps++;clearTimeout(tapT);tapT=setTimeout(()=>{taps=0},2000);
+  if(taps>=5){taps=0;staff();return}
+  if(taps===1)start();
+};
 start();
 }
 </script>
